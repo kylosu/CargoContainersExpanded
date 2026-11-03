@@ -9,4 +9,5 @@ Invoke-RimWorldModDeploy `
     -BuildPath (Join-Path $PSScriptRoot "Source\cargo-containers-expanded.csproj") `
     -Configuration "Release" `
     -Folders @("About", "Assemblies", "1.6", "Languages", "Textures") `
+    -Files @("LoadFolders.xml") `
     -RemoveFilePatterns @("*.pdb")

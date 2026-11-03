@@ -5,6 +5,7 @@
   	<url>https://github.com/KyleMHB/CargoContainersExpanded</url>
 	<supportedVersions>
 		<li>1.6</li>
+		<li>1.7</li>
 	</supportedVersions>
 	<modDependencies>
 		<li>
@@ -18,5 +19,5 @@
 		<li>Aoba.CargoContainer</li>
 	</incompatibleWith>
 	<packageId>KyleMHB.CargoContainerExpanded</packageId>
-	<description>Adds cargo containers, tanks, extraction bills, and refrigerated storage for RimWorld 1.6.</description>
+	<description>Adds cargo containers, tanks, extraction bills, and refrigerated storage for RimWorld 1.6 and 1.7.</description>
 </ModMetaData>

@@ -1,5 +1,5 @@
 [h1]Description[/h1]
-[b]Cargo Containers Expanded[/b] is a maintained RimWorld 1.6 fork of AOBA's Cargo Container mod. It stores large resource payloads in compact buildings and lets you extract the contents later through bills.
+[b]Cargo Containers Expanded[/b] is a maintained RimWorld 1.6 and 1.7 fork of AOBA's Cargo Container mod. It stores large resource payloads in compact buildings and lets you extract the contents later through bills.
 
 [b]This fork replaces the original mod. Do not enable both together.[/b]
 
@@ -21,7 +21,7 @@ Refrigerated containers use a rottable resource as their construction material a
 
 [h1]Requirements and Dependencies[/h1]
 [list]
-[*]RimWorld 1.6.
+[*]RimWorld 1.6 and 1.7.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
 [/list]
 
@@ -53,4 +53,9 @@ Support me on Ko-fi. This does not imply endorsement by the original authors.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3714050938]Cargo Containers Expanded on Steam Workshop[/url]
 [*][url=https://github.com/KyleMHB/CargoContainersExpanded/issues]Issue tracker[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2725808118]Original Cargo Container Workshop item[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345]Better Pawn Control Forked[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3710884766]Everything Has Quality Reforked[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724312502]Gear Up and Go Reforked[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724311713]Outfit Stands Plus Forked[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3712317437]Stats Forked[/url]
 [/list]

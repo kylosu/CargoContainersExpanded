@@ -32,8 +32,8 @@ if ($about) {
     }
 
     $versions = @($metadata.supportedVersions.li | ForEach-Object { [string]$_ })
-    if ($versions.Count -ne 1 -or $versions[0] -ne '1.6') {
-        Add-Failure 'About.xml must support exactly RimWorld 1.6.'
+    if ($versions.Count -ne 2 -or (Compare-Object $versions @('1.6', '1.7'))) {
+        Add-Failure 'About.xml must support exactly RimWorld 1.6 and 1.7.'
     }
 
     $dependencies = @($metadata.modDependencies.li.packageId | ForEach-Object { [string]$_ })
@@ -44,6 +44,16 @@ if ($about) {
     $incompatible = @($metadata.incompatibleWith.li | ForEach-Object { [string]$_ })
     if ($incompatible -cnotcontains 'Aoba.CargoContainer') {
         Add-Failure 'About.xml is missing incompatibility with Aoba.CargoContainer.'
+    }
+}
+
+$loadFolders = Load-Xml (Join-Path $repoRoot 'LoadFolders.xml')
+if ($loadFolders) {
+    foreach ($version in @('v1.6', 'v1.7')) {
+        $paths = @($loadFolders.loadFolders.SelectSingleNode($version).li | ForEach-Object { [string]$_ })
+        if (($paths -join ',') -cne '/,1.6') {
+            Add-Failure "LoadFolders.xml must load the root and 1.6 content for $version."
+        }
     }
 }
 

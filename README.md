@@ -1,6 +1,6 @@
 # Cargo Containers Expanded
 
-Cargo Containers Expanded is a maintained RimWorld 1.6 fork of AOBA's Cargo Container mod. It stores large resource payloads in buildable containers and tanks, then lets colonists extract the contents through bills.
+Cargo Containers Expanded is a maintained RimWorld 1.6 and 1.7 fork of AOBA's Cargo Container mod. It stores large resource payloads in buildable containers and tanks, then lets colonists extract the contents through bills.
 
 This fork replaces the original mod. Do not enable it alongside `Aoba.CargoContainer`.
 
@@ -17,7 +17,7 @@ This fork replaces the original mod. Do not enable it alongside `Aoba.CargoConta
 
 ## Requirements
 
-- RimWorld 1.6
+- RimWorld 1.6 and 1.7
 - Harmony
 
 Keep Harmony loaded before Cargo Containers Expanded. The mod metadata declares the original Cargo Container package incompatible.
@@ -69,6 +69,13 @@ Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 - [Issue tracker](https://github.com/KyleMHB/CargoContainersExpanded/issues)
 - [Original Cargo Container Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=2725808118)
+
+- [Better Pawn Control Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345)
+- [Cargo Containers Expanded on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3714050938)
+- [Everything Has Quality Reforked](https://steamcommunity.com/sharedfiles/filedetails/?id=3710884766)
+- [Gear Up and Go Reforked](https://steamcommunity.com/sharedfiles/filedetails/?id=3724312502)
+- [Outfit Stands Plus Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3724311713)
+- [Stats Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3712317437)
 
 ## License
 
