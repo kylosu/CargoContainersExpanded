@@ -41,6 +41,28 @@ namespace CargoContainersExpanded.Tests
     [TestFixture]
     public sealed class PayloadAccountTests
     {
+        [TestCase("Beer", 1200)]
+        [TestCase("Wort", 800)]
+        [TestCase("Pemmican", 750)]
+        [TestCase("MedicineHerbal", 250)]
+        public void MedievalFixedPayloadRefundsOnlyTheRemainderAndTheWoodenBody(string payload, int capacity)
+        {
+            var account = PayloadAccount.Open(new PayloadProfile(payload, capacity, 1f, payload, 75),
+                new PayloadSaveState(false, false, 0));
+
+            Assert.That(account.Snapshot.RemainingPayloadCount, Is.EqualTo(capacity));
+            Assert.That(account.Withdraw(100).TakenCount, Is.EqualTo(100));
+            var plan = account.PlanRefunds(new[]
+            {
+                new RefundIngredientFacts(payload, capacity, 75),
+                new RefundIngredientFacts("WoodLog", 50, 75)
+            });
+
+            Assert.That(plan.Entries.Where(entry => entry.DefName == payload).Sum(entry => entry.Count), Is.EqualTo(capacity - 100));
+            Assert.That(plan.Entries.Where(entry => entry.DefName == "WoodLog").Sum(entry => entry.Count), Is.EqualTo(50));
+            Assert.That(plan.Entries.All(entry => entry.Count > 0 && entry.Count <= 75), Is.True);
+        }
+
         [Test]
         public void OpeningFreshAccountStartsWithTheProfileMaximum()
         {

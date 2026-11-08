@@ -72,6 +72,17 @@ namespace CargoContainersExpanded
             return activeExtractionWorkGiverScopes > 0 && containerHasPayload;
         }
 
+        // JobDriver_DoBill re-checks CurrentlyUsableForBills every tick, outside the work-giver scope. Power is not needed to
+        // extract, so a container with payload stays usable unless it is broken down or out of fuel.
+        public static bool UsableForExtraction(
+            bool vanillaUsable,
+            bool containerHasPayload,
+            bool brokenDown,
+            bool outOfFuel)
+        {
+            return vanillaUsable || (containerHasPayload && !brokenDown && !outOfFuel);
+        }
+
         public static T WithFilteredRecipes<T>(
             IRecipeListHost host,
             IReadOnlyList<string> filteredRecipeDefNames,

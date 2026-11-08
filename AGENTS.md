@@ -6,6 +6,8 @@ The shared reference lives outside this repository. If it is unavailable in a st
 
 ## Agent skills
 
+Before writing test cases, changing the harness or triaging test results, read the short [shared harness agent guide](../RimWorldDevTests/AGENTS.md), using `E:/Coding/Rimworld/RimWorldDevTests/AGENTS.md` as a fallback. It routes to searchable recipes; read only the matching topics.
+
 ### Issue tracker
 
 Issues and specs are tracked as local Markdown under `.scratch/`. See `docs/agents/issue-tracker.md`.

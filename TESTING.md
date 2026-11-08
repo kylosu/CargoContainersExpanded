@@ -1,6 +1,6 @@
 # Cargo Containers Expanded Testing
 
-Updated through: architecture refactor on 2026-09-05
+Updated through: medieval containers and passive Glacite cooling on 2026-11-08
 
 ## Agent read route
 
@@ -45,10 +45,10 @@ The suite does not mock these internal modules or assert private collaboration. 
 
 Run the full solution command shown in the fast smoke test. The expected and observed test distribution is:
 
-- Catalog: 11 tests covering exact recipe names, batches, work values, fixed and stuff payload matching, legacy and unknown recipes, wrong payloads, ordering, duplicate facts, diagnostics, immutable results, and host application behavior.
-- Payload: 14 tests covering fresh/load normalization, negative and excessive requests, all withdrawal sizes, finalization retention and consumption, valid and invalid valuation, fixed-payload exclusion, refund order, stack splitting, transactional cleanup, product clamping, and rot transfer.
-- Refrigeration: 24 tests covering every eligibility exclusion, normal eligibility, case-insensitive generated names, 2x duration and fallback, powered and unpowered ticks, temperature thresholds, and immutable category facts.
-- Compatibility: 12 tests covering unrelated and nested scopes, double disposal, thread isolation, bypass eligibility, same-host recursion, different-host nesting, exact restoration after success and exceptions, missing-cache fallback, and Harmony exception identity.
+- Catalog: 15 tests covering exact recipe names, batches, work values, fixed and stuff payload matching, legacy and unknown recipes, wrong payloads, ordering, duplicate facts, diagnostics, immutable results, host application behavior, and all four medieval fixed payloads.
+- Payload: 18 tests covering fresh/load normalization, negative and excessive requests, all withdrawal sizes, finalization retention and consumption, valid and invalid valuation, fixed-payload exclusion, refund order, stack splitting, transactional cleanup, product clamping, rot transfer, and medieval fixed capacities and refunds.
+- Refrigeration: 35 tests covering every eligibility exclusion, normal eligibility, case-insensitive generated names, 2x duration and fallback, cooled and uncooled ticks, temperature thresholds, immutable category facts, both cooling modes, and inspect-key selection and English keys.
+- Compatibility: 14 tests covering unrelated and nested scopes, double disposal, thread isolation, bypass eligibility, unpowered extraction usability with payload/breakdown/fuel checks, same-host recursion, different-host nesting, exact restoration after success and exceptions, missing-cache fallback, and Harmony exception identity.
 
 ## Lifecycle test
 
@@ -63,11 +63,79 @@ The following host-side behaviors remain part of the current acceptance gate and
 - English, Simplified Chinese, and Traditional Chinese localization behavior.
 - Original-mod incompatibility and missing-cache compatibility fallback.
 
+## In-game developer runner
+
+For case authoring and setup pitfalls, start with `python tools/cce_test.py guide`. Use `guide recipes` for the searchable index, then a relevant topic such as `beds` or `placement`. The [shared agent guide](../RimWorldDevTests/AGENTS.md) defines the read route and how to retain new testing discoveries.
+
+Both CCE and Lumen now reference the same shared runner. Mod-specific batches and settings stay in their respective `DevTests/` directories. Optional window recording is shared too: `python tools/cce_test.py run cce-extraction --record --show-ui --ffmpeg <path>` uses a fresh process; `guide recording` describes requirements and evidence. The shared-runner migration compiled both adapters and passed the existing tooling checks, but did not launch gameplay or live capture again.
+
+Guide verification on 2026-11-08: all eight topics printed their corresponding source document; the CCE wrapper and config-free access passed; invalid topics and non-guide commands without configuration returned argument errors. All guide links and section anchors resolved. This documentation/launcher change did not change C# behavior or launch RimWorld.
+
+`DevTests/` supplies CCE batches and settings for the shared runner at `E:/Coding/Rimworld/RimWorldDevTests`. The shared project builds `RimWorldDevTests.dll` separately; MSBuild reuses it while only the CCE cases change. The runner automates most of the Lifecycle list above in disposable, seeded quickstarts. Its scope and limits are in `.scratch/developer-test-runner/spec.md`, and its expected values in `.scratch/developer-test-runner/expected-values.md` (not yet approved). It needs a local RimWorld 1.7 install and is not part of the solution, CI or the package. Keep the shared folder beside the mod checkout, or set `RimWorldDevTestsProps` to its props file for the build; the Python wrapper expects the sibling shared folder.
+
+```powershell
+dotnet build DevTests/CargoContainersExpanded.DevTests.csproj -c Release
+python tools/cce_test.py run run-all --seed 1 --timeout 1800
+python tools/cce_test.py run cce-extraction --seed 1
+python tools/cce_test.py close-session
+python tools/cce_test.py release-check
+```
+
+The launcher starts one RimWorld process and reuses it for later commands, returning to the main menu after each run. A panel shows the current batch and cases in-game, and the camera follows the fixtures. It refuses an unrelated open game, a changed loaded build, or an installed mod that differs from the working tree. Close the session before rebuilding loaded DLLs. `close-session` removes both developer DLLs; run it before release validation or publishing. Use `--quit-on-finish` for one fresh process that exits automatically, or `--keep-open` for one fresh process left paused until manually closed. For the developer-menu route, use `install-dev`, then Dev mode > Debug actions > Developer tests; close the game and use `remove-dev` afterwards. A passing run covers only the cases it reports; sprites, inspect text, the bill menu and Chinese localization still need the maintainer check.
+
+## Medieval containers
+
+The expected values and fixture guards for `cce-medieval` are in `.scratch/medieval-containers/expected-values.md`, derived from the confirmed medieval spec. Build with `dotnet build DevTests/CargoContainersExpanded.DevTests.csproj -c Release`. Once the working version has been deliberately installed for a maintainer game session, run `python tools/cce_test.py run cce-medieval --seed 1`, then `python tools/cce_test.py close-session` and `python tools/cce_test.py release-check`. Do not deploy as part of validation.
+
+Run the batch with Core, Harmony and CCE first, then with Lumen Stones, then with Medieval Overhaul and its dependencies, and finally with both optional integrations. Record each exact mod set and version. The batch checks resolved research gates, payload counts, recipe batches, remaining-payload refunds, destruction without refunds, conditional Glacite discovery, industrial visibility, and existing industrial save compatibility. The Lumen Stones configuration also measures the passive cellar against a warm unpowered industrial control and runs a real pawn extraction bill. Without Lumen Stones, cooling and Glacite bill cases must report not applicable, rather than pass.
+
+Check the artwork in game at normal zoom: every cellar's 2x2 footprint, the bulk and Glacite cellars' 1,200-unit capacities, south/north reuse, east/west mirroring, fixed source colours whatever material is selected (world sprite and build-menu icon), unchanged Glacite crystal colors, payload icons, menu thumbnails and translated inspect text. Both unreleased half-size defs must be absent. All four fixed-payload variants must use cellar artwork and retain their original payload capacities and 50 WoodLog door cost. Deconstruct a remaining-payload cellar and confirm its resource total. No Rimedieval-specific patch is shipped; its own filter must be assessed separately if it is used.
+
+Current status: unit tests and both C# builds passed; all four cellar colour sprites are exported. Cellars use fixed colours (`Cutout`, `ignoreThingDrawColor`, plus a build-menu colour patch), so no masks are required and package validation passes. In-game acceptance is pending. No game session or deployment was performed for this feature.
+
 ## Performance and soak test
 
 No separate performance or soak run is part of this refactor. The acceptance requirement is deterministic Release output and the package-content validation in `Scripts/Validate.ps1`.
 
 ## Result recording
+
+## 2026-11-08 - Medieval containers automated checks
+
+- Version/environment: .NET SDK 9.0.316; production and unit tests target net472; the developer harness targets the installed RimWorld 1.7 reference assemblies.
+- Actions: locked restore, Release production build, Release developer harness build, and full unit suite.
+- Expected: both builds have zero warnings/errors; existing behavior stays covered; new cases verify cooling modes, cooling tick suspension, inspect keys, fixed payload recipe matching and remaining-payload accounting.
+- Observed: both builds passed with zero warnings/errors; 82/82 unit tests passed, including 19 new medieval cases. Locked restore passed. The SDK needed execution outside the sandbox because Windows service access was denied inside it.
+- Evidence: `Tests/RefrigerationPolicyTests.cs`, `Tests/ExtractionRecipeCatalogTests.cs`, `Tests/PayloadAccountTests.cs` and the build/test command output. Harness scenarios and expected values are in `DevTests/Cargo/MedievalBatch.cs` and `.scratch/medieval-containers/expected-values.md`.
+- Status: Partially passed.
+- Follow-up: finish sprite/mask export and package validation; run the documented optional-mod game configurations and artwork acceptance. No feature game run or deployment was performed.
+
+On resuming, the developer build passed again against the relocated standalone `RimWorldDevTests` project after the ordinary containers were consolidated to one 2x2 cellar. Its case now checks the 2x2 definition and occupied rectangle, 1,200 capacity, batch-25 extraction, a single refund of 1,175 WoodLog plus 15 Steel, and absence of the removed half-size def. The pure unit suite was not rerun because its logic and tests were unchanged. The cellar's user-painted mask and remaining artwork are still pending; saved evidence has no medieval game run.
+
+After the user selected cellars for every medieval variant, the developer build passed with zero warnings/errors. The fixed-payload cases now check 2x2 definition and occupied footprints without changing their capacity/refund assertions. The passive comparison uses one 1,200-capacity Glacite cellar and one unpowered industrial fridge in guarded 30 C rooms for 2,500 ticks; both unreleased half-size defs are checked absent. All 12 medieval runtime cases remain unrun.
+
+After the user chose fixed cellar colours for now, the Release build, 82/82 unit tests, developer build and `Scripts/Validate.ps1` all passed on 2026-11-08 in both this repository and `Medieval Cellars`. Masks are no longer required. Fixed-colour rendering is unverified in game.
+
+## 2026-11-08 - Medieval cellars in-game runs
+
+- Version/environment: RimWorld 1.7.5000 rev1275, seed 1, working tree deployed with `deploy.ps1`. The user's 1,530-mod `ModsConfig.xml` was backed up, temporarily replaced for each run, then restored (SHA-256 matched the original).
+- Actions: `python tools/cce_test.py run cce-medieval --seed 1` in three mod sets, then `close-session` and `release-check`.
+- Observed:
+  - Harmony, Core, CCE: run `20261108-181658-cce-medieval-s1-50c7bd99`: 10 pass, 2 not-applicable skips (the Glacite passive and Glacite bill cases need Lumen Stones).
+  - Adding Lumen Stones: run `20261108-181723-cce-medieval-s1-45b94c30`: 12/12 pass.
+  - Adding VFE Core, Processor Framework and Medieval Overhaul (with Lumen Stones): run `20261108-181803-cce-medieval-s1-1c28a747`: 12/12 pass. All 14 industrial `FT_*` containers resolved hidden; the Glacite cellar reported `sourcePalette=true` and 0/2500 rot gain.
+  - Release check passed: no developer runner left installed.
+- Status: Passed for the measured cases. Sprites, build-menu icons, inspect text and full-modpack compatibility still need the maintainer visual check.
+
+## 2026-11-08 - Shared runner and unpowered extraction
+
+- Version/environment: RimWorld 1.7.5000 rev1275; Core, Harmony 3.0.1.0 and CCE only; no DLC; seed 1.
+- Actions: built production and both developer assemblies; ran the existing unit suite and package validation; ran `run-all`, then `cce-extraction` in the same launcher session; inspected the in-game progress panel; closed the session and ran `release-check`.
+- Expected: gameplay cases pass, diagnostics report their declared outcomes, the process is reused, extraction completes without power, and cleanup restores the player's configuration.
+- Observed: 63/63 unit tests passed; production and developer builds had zero warnings/errors; package validation passed. All 36 gameplay cases passed and 13/13 diagnostic outcomes matched. The repeat extraction batch passed 10/10 with the same process ID and start time. Unpowered extraction reduced payload 1200 to 1199 with one bill job while power remained false. ModsConfig.xml was restored byte-for-byte; no user save or autosave preference changed; developer DLL cleanup passed.
+- Evidence: `CargoContainersTests/20261108-121903-run-all-s1-7a78b0c0` and `20261108-121930-cce-extraction-s1-fed3fb61` under RimWorld save data. Earlier combined run `20261108-121758-run-all-s1-d12ccc86` exposed diagnostic error contamination of the startup check; the shared diagnostic now logs under its own prefix.
+- Final build checks: after storing the loaded harness hash once at startup, runs `20261108-122136-cce-startup-s1-efa439b8` and `20261108-122148-cce-startup-s1-1f11ef02` each passed 10/10 in one process. Rebuilding CCE cases left the shared harness DLL's modification timestamp unchanged. Package validation and `git diff --check` passed.
+- Status: Passed for these cases against the draft expected-values table.
+- Follow-up: expected values still need approval. Full mod list, developer-menu invocation, cancellation/stall recovery and the remaining visual/localization checks were not exercised. The historical RimWorld 1.6 smoke gate remains separate. The unit suite required running outside the sandbox after its testhost connection timed out inside it.
 
 ## 2026-09-05 - Automated architecture suite and package validation
 

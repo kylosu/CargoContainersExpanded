@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_GlaciteCrate</defName>
+    <label>Glacite cellar</label>
+    <description>A cellar beneath wooden doors holding 1,200 units of the selected perishable resource. Glacite keeps its contents cold indefinitely without power or upkeep. Extract its contents with bills, or deconstruct it to recover the remaining payload.</description>
+    <designationCategory>Misc</designationCategory>
+    <tickerType>Rare</tickerType>
+    <defaultStuff>RawRice</defaultStuff>
+    <graphicData>
+      <texPath>Things/Building/Medieval/GlaciteCrate/Container</texPath>
+      <graphicClass>CargoContainersExpanded.Graphic_RefrigeratedContainer</graphicClass>
+    </graphicData>
+    <stuffCategories>
+      <li>FT_CargoContainerRefrigeratedStuff</li>
+    </stuffCategories>
+    <costList>
+      <KM_Glacite>40</KM_Glacite>
+      <Steel>15</Steel>
+    </costList>
+    <costStuffCount>1200</costStuffCount>
+    <statBases>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_RefrigeratedContainer">
+        <mode>GlacitePassive</mode>
+      </li>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer" />
+    </comps>
+  </ThingDef>
+
+</Defs>

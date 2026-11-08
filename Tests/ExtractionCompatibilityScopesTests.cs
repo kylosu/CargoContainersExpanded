@@ -151,6 +151,22 @@ namespace CargoContainersExpanded.Tests
         }
 
         [Test]
+        public void UnpoweredContainerStaysUsableForExtractionOutsideTheWorkGiverScope()
+        {
+            // The bill job checks usability every tick, outside the work-giver scope.
+            Assert.That(ExtractionCompatibilityScopes.UsableForExtraction(false, true, false, false), Is.True);
+            Assert.That(ExtractionCompatibilityScopes.UsableForExtraction(true, false, false, false), Is.True);
+        }
+
+        [Test]
+        public void UnpoweredExtractionStillRequiresPayloadAndAWorkingContainer()
+        {
+            Assert.That(ExtractionCompatibilityScopes.UsableForExtraction(false, false, false, false), Is.False);
+            Assert.That(ExtractionCompatibilityScopes.UsableForExtraction(false, true, true, false), Is.False);
+            Assert.That(ExtractionCompatibilityScopes.UsableForExtraction(false, true, false, true), Is.False);
+        }
+
+        [Test]
         public void FilteredRecipeViewRestoresExactListReferencesAfterSuccess()
         {
             var host = new InMemoryRecipeListHost(new[] { "First", "Second" }, new[] { "First", "Second" });

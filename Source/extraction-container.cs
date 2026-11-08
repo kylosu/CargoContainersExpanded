@@ -1097,6 +1097,21 @@ namespace CargoContainersExpanded
         }
     }
 
+    [HarmonyPatch(typeof(BuildableDef), nameof(BuildableDef.GetColorForStuff))]
+    public static class BuildableDef_GetColorForStuff_ExtractCargoPatch
+    {
+        public static void Postfix(BuildableDef __instance, ref Color __result)
+        {
+            // Architect icons request stuff color directly, outside GraphicColoredFor.
+            if (__instance is ThingDef thingDef &&
+                thingDef.graphicData?.ignoreThingDrawColor == true &&
+                thingDef.GetCompProperties<CompProperties_ExtractableContainer>() != null)
+            {
+                __result = thingDef.graphicData.color;
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(StatExtension), nameof(StatExtension.GetStatValue))]
     public static class StatExtension_GetStatValue_ExtractCargoPatch
     {
@@ -1129,6 +1144,24 @@ namespace CargoContainersExpanded
             {
                 __result = true;
             }
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_WorkTable), nameof(Building_WorkTable.CurrentlyUsableForBills))]
+    public static class BuildingWorkTable_CurrentlyUsableForBills_ExtractCargoPatch
+    {
+        public static void Postfix(Building_WorkTable __instance, ref bool __result)
+        {
+            if (__result || !CargoExtractionUtility.TryGetExtractableComp(__instance, out CompExtractableContainer extractableComp))
+            {
+                return;
+            }
+
+            __result = ExtractionCompatibilityScopes.UsableForExtraction(
+                false,
+                extractableComp.HasPayload,
+                __instance.GetComp<CompBreakdownable>()?.BrokenDown == true,
+                __instance.GetComp<CompRefuelable>() is CompRefuelable refuelable && !refuelable.HasFuel);
         }
     }
 

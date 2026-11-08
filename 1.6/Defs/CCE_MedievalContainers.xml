@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>CCE_FreightCarpentry</defName>
+    <label>Freight Carpentry</label>
+    <description>Build cellars to store bulk materials, provisions and medicine.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Medieval</techLevel>
+    <prerequisites>
+      <li>ComplexFurniture</li>
+    </prerequisites>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>4.20</researchViewY>
+  </ResearchProjectDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>CCE_FreightCrates</defName>
+    <label>cellars</label>
+  </DesignatorDropdownGroupDef>
+
+  <ThingDef ParentName="FT_CargoContainer_Base" Name="CCE_FreightCrate_Base" Abstract="True">
+    <techLevel>Medieval</techLevel>
+    <researchPrerequisites Inherit="False">
+      <li>CCE_FreightCarpentry</li>
+    </researchPrerequisites>
+    <designationCategory>Misc</designationCategory>
+    <designatorDropdown>CCE_FreightCrates</designatorDropdown>
+    <repairEffect>ConstructWood</repairEffect>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <color>(1,1,1)</color>
+      <colorTwo>(1,1,1)</colorTwo>
+      <drawSize>(4.3,4.3)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>2500</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_FreightCrate</defName>
+    <label>bulk cellar</label>
+    <description>A cellar beneath wooden doors holding 1,200 units of the selected material. Extract its contents with bills, or deconstruct it to recover the remaining payload.</description>
+    <graphicData>
+      <texPath>Things/Building/Medieval/FreightCrateHalf/Container</texPath>
+    </graphicData>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <costStuffCount>1200</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+      <li>Stony</li>
+      <li>Metallic</li>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MarketValue>2000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_CaskBeer</defName>
+    <label>beer cellar</label>
+    <description>A cellar beneath wooden doors holding 1,200 beer. Extract beer with bills, or deconstruct it to recover the remaining payload.</description>
+    <graphicData>
+      <texPath>Things/Building/Medieval/FreightCrateHalf/Container</texPath>
+    </graphicData>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Beer>1200</Beer>
+    </costList>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer">
+        <fixedPayloadDef>Beer</fixedPayloadDef>
+        <fixedPayloadCount>1200</fixedPayloadCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_CaskWort</defName>
+    <label>wort cellar</label>
+    <description>A cellar beneath wooden doors holding 800 wort. Its contents do not rot while stored. Extract wort with bills, or deconstruct it to recover the remaining payload.</description>
+    <graphicData>
+      <texPath>Things/Building/Medieval/FreightCrateHalf/Container</texPath>
+    </graphicData>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Wort>800</Wort>
+    </costList>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer">
+        <fixedPayloadDef>Wort</fixedPayloadDef>
+        <fixedPayloadCount>800</fixedPayloadCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_CratePemmican</defName>
+    <label>pemmican cellar</label>
+    <description>A cellar beneath wooden doors holding 750 pemmican. Its contents do not rot while stored. Extract pemmican with bills, or deconstruct it to recover the remaining payload.</description>
+    <graphicData>
+      <texPath>Things/Building/Medieval/FreightCrateHalf/Container</texPath>
+    </graphicData>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Pemmican>750</Pemmican>
+    </costList>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer">
+        <fixedPayloadDef>Pemmican</fixedPayloadDef>
+        <fixedPayloadCount>750</fixedPayloadCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="CCE_FreightCrate_Base">
+    <defName>CCE_CrateHerbalMedicine</defName>
+    <label>herbal medicine cellar</label>
+    <description>A cellar beneath wooden doors holding 250 herbal medicine. Its contents do not rot while stored. Extract medicine with bills, or deconstruct it to recover the remaining payload.</description>
+    <graphicData>
+      <texPath>Things/Building/Medieval/FreightCrateHalf/Container</texPath>
+    </graphicData>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <MedicineHerbal>250</MedicineHerbal>
+    </costList>
+    <comps>
+      <li Class="CargoContainersExpanded.CompProperties_ExtractableContainer">
+        <fixedPayloadDef>MedicineHerbal</fixedPayloadDef>
+        <fixedPayloadCount>250</fixedPayloadCount>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

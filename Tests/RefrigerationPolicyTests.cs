@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Xml.Linq;
 using CargoContainersExpanded;
 using NUnit.Framework;
 
@@ -8,6 +10,39 @@ namespace CargoContainersExpanded.Tests
     [TestFixture]
     public sealed class RefrigerationPolicyTests
     {
+        [TestCase(RefrigerationMode.Powered, null, false)]
+        [TestCase(RefrigerationMode.Powered, false, false)]
+        [TestCase(RefrigerationMode.Powered, true, true)]
+        [TestCase(RefrigerationMode.GlacitePassive, null, true)]
+        [TestCase(RefrigerationMode.GlacitePassive, false, true)]
+        [TestCase(RefrigerationMode.GlacitePassive, true, true)]
+        public void CoolingModeDeterminesCoolingIndependentlyOfPower(RefrigerationMode mode, bool? powerOn, bool expected)
+        {
+            Assert.That(RefrigerationPolicy.IsCooled(mode, powerOn), Is.EqualTo(expected));
+        }
+
+        [TestCase(-0.5f)]
+        [TestCase(0.5f)]
+        [TestCase(2f)]
+        public void CoolingSuspendsTicksAtEveryTemperature(float temperatureRotRate)
+        {
+            var result = RefrigerationPolicy.EvaluateRuntime(cooled: true, temperatureRotRate: temperatureRotRate, ticksToRotStart: 600);
+
+            Assert.That(result.ShouldTick, Is.False);
+        }
+
+        [TestCase(RefrigerationMode.Powered, "CCE_PoweredRefrigerationActive")]
+        [TestCase(RefrigerationMode.GlacitePassive, "CCE_GlaciteRefrigerationActive")]
+        public void CoolingModeSelectsAnEnglishInspectKey(RefrigerationMode mode, string expected)
+        {
+            Assert.That(RefrigerationPolicy.GetCoolingActiveKey(mode), Is.EqualTo(expected));
+            var root = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (root != null && !File.Exists(Path.Combine(root.FullName, "CargoContainersExpanded.sln"))) root = root.Parent;
+            Assert.That(root, Is.Not.Null, "test output must be below the repository root");
+            var english = XDocument.Load(Path.Combine(root.FullName, "Languages", "English", "Keyed", "CargoContainersExpanded.xml"));
+            Assert.That(english.Root.Element(expected)?.Value, Is.Not.Null.And.Not.Empty);
+        }
+
         [Test]
         public void NormalRottableItemIsEligible()
         {

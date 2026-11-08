@@ -9,3 +9,5 @@ bin/
 *.user
 Source/.vs/
 STEAM_DESCRIPTION.txt
+work/
+obj/

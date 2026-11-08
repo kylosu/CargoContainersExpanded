@@ -50,9 +50,25 @@ if ($about) {
 $loadFolders = Load-Xml (Join-Path $repoRoot 'LoadFolders.xml')
 if ($loadFolders) {
     foreach ($version in @('v1.6', 'v1.7')) {
-        $paths = @($loadFolders.loadFolders.SelectSingleNode($version).li | ForEach-Object { [string]$_ })
+        $entries = @($loadFolders.loadFolders.SelectSingleNode($version).li)
+        $paths = @($entries | Where-Object { -not $_.IfModActive } | ForEach-Object { [string]$_ })
         if (($paths -join ',') -cne '/,1.6') {
             Add-Failure "LoadFolders.xml must load the root and 1.6 content for $version."
+        }
+        $optionalFolders = @{
+            '1.6/Mods/LumenStones' = 'kylemhb.lumenstones'
+            '1.6/Mods/MedievalOverhaul' = 'DankPyon.Medieval.Overhaul'
+        }
+        foreach ($folder in $optionalFolders.Keys) {
+            $matches = @($entries | Where-Object { $_.InnerText -ceq $folder -and $_.IfModActive -ceq $optionalFolders[$folder] })
+            if ($matches.Count -ne 1) {
+                Add-Failure "$version must load $folder exactly once, gated by $($optionalFolders[$folder])."
+            }
+        }
+        foreach ($entry in @($entries | Where-Object { $_.IfModActive })) {
+            if (-not $optionalFolders.ContainsKey($entry.InnerText)) {
+                Add-Failure "Unexpected optional load folder in ${version}: $($entry.InnerText)"
+            }
         }
     }
 }
@@ -104,28 +120,41 @@ if ($structure) {
         }
     }
 
-    foreach ($graphicData in @($structure.SelectNodes('//graphicData[texPath]'))) {
+}
+
+$allDefNames = @()
+$defDocuments = @()
+Get-ChildItem -LiteralPath (Join-Path $repoRoot '1.6') -Recurse -File -Filter '*.xml' | ForEach-Object {
+    $document = Load-Xml $_.FullName
+    if (-not $document -or $document.DocumentElement.Name -cne 'Defs') { return }
+    $defDocuments += $document
+    $allDefNames += @($document.SelectNodes('/Defs/*/defName') | ForEach-Object { [string]$_.InnerText })
+    foreach ($namedDef in @($document.SelectNodes('/Defs/ThingDef[@Name]'))) {
+        $namedDefs[[string]$namedDef.Name] = $namedDef
+    }
+}
+foreach ($document in $defDocuments) {
+    foreach ($graphicData in @($document.SelectNodes('//graphicData[texPath]'))) {
         $textureStem = Join-Path (Join-Path $repoRoot 'Textures') ([string]$graphicData.texPath -replace '/', [IO.Path]::DirectorySeparatorChar)
         foreach ($suffix in @('_east.png', '_south.png')) {
             if (-not (Test-Path -LiteralPath ($textureStem + $suffix) -PathType Leaf)) {
                 Add-Failure "Missing referenced texture: $($textureStem + $suffix)"
             }
         }
-        if ([string]$graphicData.shaderType -ceq 'CutoutComplex') {
+        $shader = [string]$graphicData.shaderType
+        $current = $graphicData.ParentNode
+        $visited = [System.Collections.Generic.HashSet[string]]::new()
+        while (-not $shader -and $current -and $visited.Add([string]$current.ParentName) -and $namedDefs.ContainsKey([string]$current.ParentName)) {
+            $current = $namedDefs[[string]$current.ParentName]
+            $shader = [string]$current.graphicData.shaderType
+        }
+        if ($shader -ceq 'CutoutComplex') {
             foreach ($suffix in @('_eastm.png', '_southm.png')) {
                 if (-not (Test-Path -LiteralPath ($textureStem + $suffix) -PathType Leaf)) {
                     Add-Failure "Missing CutoutComplex mask: $($textureStem + $suffix)"
                 }
             }
         }
-    }
-}
-
-$allDefNames = @()
-Get-ChildItem -LiteralPath (Join-Path $repoRoot '1.6/Defs') -File -Filter '*.xml' | ForEach-Object {
-    $document = Load-Xml $_.FullName
-    if ($document) {
-        $allDefNames += @($document.SelectNodes('/Defs/*/defName') | ForEach-Object { [string]$_.InnerText })
     }
 }
 $duplicates = @($allDefNames | Group-Object | Where-Object Count -gt 1)
@@ -136,6 +165,7 @@ foreach ($duplicate in $duplicates) {
 $requiredEnglishKeys = @(
     'CCE_CargoPayload',
     'CCE_PoweredRefrigerationActive',
+    'CCE_GlaciteRefrigerationActive',
     'CCE_CurrentlyFrozen',
     'CCE_CurrentlyRefrigerated',
     'CCE_NotRefrigerated',

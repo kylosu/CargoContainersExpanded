@@ -55,6 +55,24 @@ namespace CargoContainersExpanded.Tests
     [TestFixture]
     public sealed class ExtractionRecipeCatalogTests
     {
+        [TestCase("CCE_CaskBeer", "Beer")]
+        [TestCase("CCE_CaskWort", "Wort")]
+        [TestCase("CCE_CratePemmican", "Pemmican")]
+        [TestCase("CCE_CrateHerbalMedicine", "MedicineHerbal")]
+        public void MedievalFixedPayloadsReceiveOnlyTheirThreeExtractionBatches(string container, string payload)
+        {
+            var catalog = ExtractionRecipeCatalog.Build(
+                new[] { new ExtractionPayloadFacts(payload), new ExtractionPayloadFacts("WoodLog") },
+                new[] { new ExtractionContainerFacts(container, payload) }, Array.Empty<string>());
+
+            Assert.That(catalog.ContainerPlans.Single().RecipeDefNames, Is.EqualTo(new[]
+            {
+                "FT_ExtractCargo_" + payload + "_1", "FT_ExtractCargo_" + payload + "_25", "FT_ExtractCargo_" + payload + "_100"
+            }));
+            Assert.That(catalog.Resolve("FT_ExtractCargo_" + payload + "_100", payload).CanRun, Is.True);
+            Assert.That(catalog.Resolve("FT_ExtractCargo_WoodLog_25", payload).CanRun, Is.False);
+        }
+
         [Test]
         public void FixedRawRicePayloadProducesTheThreeStandardExtractionRecipes()
         {

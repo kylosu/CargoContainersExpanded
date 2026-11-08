@@ -3,9 +3,13 @@
     <v1.6>
         <li>/</li>
         <li>1.6</li>
+        <li IfModActive="kylemhb.lumenstones">1.6/Mods/LumenStones</li>
+        <li IfModActive="DankPyon.Medieval.Overhaul">1.6/Mods/MedievalOverhaul</li>
     </v1.6>
     <v1.7>
         <li>/</li>
         <li>1.6</li>
+        <li IfModActive="kylemhb.lumenstones">1.6/Mods/LumenStones</li>
+        <li IfModActive="DankPyon.Medieval.Overhaul">1.6/Mods/MedievalOverhaul</li>
     </v1.7>
 </loadFolders>

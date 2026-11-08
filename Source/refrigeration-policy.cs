@@ -3,6 +3,12 @@ using System.Collections.Generic;
 
 namespace CargoContainersExpanded
 {
+    public enum RefrigerationMode
+    {
+        Powered,
+        GlacitePassive
+    }
+
     internal enum RefrigerationEligibilityReason
     {
         Eligible,
@@ -116,6 +122,18 @@ namespace CargoContainersExpanded
     {
         private const float TicksPerDay = 60000f;
 
+        public static bool IsCooled(RefrigerationMode mode, bool? powerOn)
+        {
+            return mode == RefrigerationMode.GlacitePassive || powerOn == true;
+        }
+
+        public static string GetCoolingActiveKey(RefrigerationMode mode)
+        {
+            return mode == RefrigerationMode.GlacitePassive
+                ? "CCE_GlaciteRefrigerationActive"
+                : "CCE_PoweredRefrigerationActive";
+        }
+
         public static RefrigerationEligibility EvaluateEligibility(RefrigerationDefFacts facts)
         {
             if (facts == null)
@@ -197,7 +215,7 @@ namespace CargoContainersExpanded
         }
 
         public static RefrigerationRuntimeDecision EvaluateRuntime(
-            bool powered,
+            bool cooled,
             float temperatureRotRate,
             int ticksToRotStart)
         {
@@ -220,7 +238,7 @@ namespace CargoContainersExpanded
                 : 0f;
 
             return new RefrigerationRuntimeDecision(
-                !powered,
+                !cooled,
                 temperatureState,
                 temperatureRotRate,
                 rotPercentPerDay,

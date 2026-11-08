@@ -1,6 +1,27 @@
 # Changelog
 
-Agent read route: read only the newest relevant release; locate older versions by searching `^## ` headings.
+<!-- Agent read route: read only the newest relevant release; locate older versions by searching `^## ` headings. -->
+
+## 2026-11-08
+
+### Added
+
+- Added Freight Carpentry research and 2x2 bulk, ale, wort, pemmican and herbal medicine cellars.
+- Added a 2x2 Glacite cellar holding 1,200 units when Lumen Stones is active. It preserves perishable payloads without electricity or upkeep.
+
+### Changed
+
+- Hid industrial containers from new construction when Medieval Overhaul is active. Existing containers keep working.
+- Left Rimedieval to its own technology filtering; no separate Rimedieval patch is included.
+
+### Fixed
+
+- Fixed extraction bills repeatedly restarting on unpowered refrigerated containers. Extraction now completes while refrigeration remains unpowered.
+
+### Internal
+
+- Added CCE gameplay batches for the shared RimWorld developer runner, with a reusable harness DLL, an in-game progress panel and camera, and consecutive runs in one game process.
+- Added a topic-based agent guide and shared testing recipes, including placement and bed pitfalls, evidence limits and a workflow for retaining new discoveries.
 
 ## 2026-10-14
 

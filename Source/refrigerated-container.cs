@@ -9,6 +9,8 @@ namespace CargoContainersExpanded
 {
     public class CompProperties_RefrigeratedContainer : CompProperties_Rottable
     {
+        public RefrigerationMode mode = RefrigerationMode.Powered;
+
         public CompProperties_RefrigeratedContainer()
         {
             compClass = typeof(CompRefrigeratedContainer);
@@ -22,19 +24,24 @@ namespace CargoContainersExpanded
     {
         private CompPowerTrader powerComp;
 
+        private CompProperties_RefrigeratedContainer PropsRefrigerated => (CompProperties_RefrigeratedContainer)props;
+
         private ThingDef StuffDef => parent?.Stuff ?? parent?.def?.defaultStuff;
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
-            powerComp = parent.GetComp<CompPowerTrader>();
+            if (PropsRefrigerated.mode == RefrigerationMode.Powered)
+            {
+                powerComp = parent.GetComp<CompPowerTrader>();
+            }
             ConfigureRotPropertiesFromStuff();
         }
 
         public override void CompTickRare()
         {
             RefrigerationRuntimeDecision decision = RefrigerationPolicy.EvaluateRuntime(
-                IsPowered(),
+                IsCooled(),
                 0f,
                 PropsRot?.TicksToRotStart ?? 0);
             if (!decision.ShouldTick)
@@ -47,9 +54,9 @@ namespace CargoContainersExpanded
 
         public override string CompInspectStringExtra()
         {
-            if (IsPowered())
+            if (IsCooled())
             {
-                return "CCE_PoweredRefrigerationActive".Translate();
+                return RefrigerationPolicy.GetCoolingActiveKey(PropsRefrigerated.mode).Translate();
             }
 
             float temperature = GetCurrentTemperature();
@@ -61,15 +68,16 @@ namespace CargoContainersExpanded
             return GetRotInspectString(decision);
         }
 
-        private bool IsPowered()
+        private bool IsCooled()
         {
-            return powerComp != null && powerComp.PowerOn;
+            return RefrigerationPolicy.IsCooled(PropsRefrigerated.mode, powerComp?.PowerOn);
         }
 
         private void ConfigureRotPropertiesFromStuff()
         {
             var refrigeratedProps = new CompProperties_RefrigeratedContainer
             {
+                mode = PropsRefrigerated.mode,
                 daysToRotStart = GetRotDays(),
                 daysToDessicated = PropsRot.daysToDessicated,
                 dessicatedDamagePerDay = 0f,

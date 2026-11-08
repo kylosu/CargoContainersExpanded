@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="FT_CargoContainer_Base"]/designationCategory | Defs/ThingDef[defName="FT_RefrigeratedContainer"]/designationCategory | Defs/ThingDef[defName="FT_RefrigeratedContainerHalf"]/designationCategory</xpath>
+  </Operation>
+</Patch>
