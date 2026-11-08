@@ -6,7 +6,7 @@
 
 ### Added
 
-- Added Freight Carpentry research and 2x2 bulk, ale, wort, pemmican and herbal medicine cellars.
+- Added Freight Carpentry research and 2x2 bulk, beer, wort, pemmican and herbal medicine cellars.
 - Added a 2x2 Glacite cellar holding 1,200 units when Lumen Stones is active. It preserves perishable payloads without electricity or upkeep.
 
 ### Changed
