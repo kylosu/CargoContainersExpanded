@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Developer-only in-game tests for Cargo Containers Expanded. The runner itself is the shared harness in
+    E:/Coding/Rimworld/RimWorldDevTests; this project adds only ModHarness.cs and the batches in Cargo/.
+    Not part of CargoContainersExpanded.sln, CI or Assemblies/. tools/cce_test.py installs the DLL for runs only.
+  -->
+  <PropertyGroup>
+    <AssemblyName>CargoContainersExpanded.DevTests</AssemblyName>
+    <RootNamespace>CargoContainersExpanded.DevTests</RootNamespace>
+    <OutputPath>..\work\devtests\</OutputPath>
+    <DevTestsProductionDll>..\Assemblies\CargoContainersExpanded.dll</DevTestsProductionDll>
+    <RimWorldDevTestsProps Condition="'$(RimWorldDevTestsProps)' == ''">..\..\RimWorldDevTests\RimWorldDevTests.props</RimWorldDevTestsProps>
+  </PropertyGroup>
+  <Import Project="$(RimWorldDevTestsProps)" />
+</Project>

@@ -1,0 +1,11 @@
+{
+  "name": "Cargo Containers Expanded",
+  "argPrefix": "cce",
+  "modDir": "E:/Steam/steamapps/common/RimWorld/Mods/Cargo Containers Expanded",
+  "productionDll": "Assemblies/CargoContainersExpanded.dll",
+  "devBuild": "work/devtests/CargoContainersExpanded.DevTests.dll",
+  "devProject": "DevTests/CargoContainersExpanded.DevTests.csproj",
+  "evidenceFolder": "CargoContainersTests",
+  "runtimeFolders": ["About", "Assemblies", "1.6", "Languages", "Textures"],
+  "runtimeFiles": ["LoadFolders.xml"]
+}
