@@ -7,5 +7,14 @@
   "devProject": "DevTests/CargoContainersExpanded.DevTests.csproj",
   "evidenceFolder": "CargoContainersTests",
   "runtimeFolders": ["About", "Assemblies", "1.6", "Languages", "Textures"],
-  "runtimeFiles": ["LoadFolders.xml"]
+  "runtimeFiles": ["LoadFolders.xml"],
+  "modSets": {
+    "default": ["brrainz.harmony", "ludeon.rimworld", "kylemhb.cargocontainerexpanded"],
+    "lumen": ["brrainz.harmony", "ludeon.rimworld", "kylemhb.lumenstones", "kylemhb.cargocontainerexpanded"],
+    "medieval-overhaul": ["brrainz.harmony", "ludeon.rimworld", "oskarpotocki.vanillafactionsexpanded.core",
+                          "syrchalis.processor.framework", "dankpyon.medieval.overhaul", "kylemhb.cargocontainerexpanded"],
+    "medieval-overhaul-lumen": ["brrainz.harmony", "ludeon.rimworld", "oskarpotocki.vanillafactionsexpanded.core",
+                                "syrchalis.processor.framework", "dankpyon.medieval.overhaul", "kylemhb.lumenstones",
+                                "kylemhb.cargocontainerexpanded"]
+  }
 }
