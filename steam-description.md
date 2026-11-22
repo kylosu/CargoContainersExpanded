@@ -68,18 +68,6 @@ AOBA made the original mod. The inherited container definitions and artwork rema
 [h1]License[/h1]
 The scoped MIT notice in the source repository covers code and contributions written for this fork. Inherited definitions, text and artwork keep their original terms, which are currently unknown, and the MIT notice does not relicense them.
 
-[h2]AI?[/h2]
-
-Do I use AI to build my mods? [b]Yes.[/b]
-Am I obsessive about how I use it and the quality of the results? [b]Also yes.[/b]
-
-I understand the scepticism.
-I've seen the flood of AI-generated mods that look like someone typed a prompt, uploaded whatever came out, and called it done.
-
-That bothers me too.
-
-My workflow involves a lot of iteration, review, and testing. The same care I'd put into building everything by hand. I've spent hundreds of hours building mods. Using AI doesn't lower the standard I expect from my work.
-
 [h1]Links[/h1]
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
