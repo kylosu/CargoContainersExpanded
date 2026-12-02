@@ -1,85 +1,70 @@
 [b]Unofficial continuation of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2725808118]Cargo Container[/url] by AOBA for RimWorld 1.6 and 1.7. Please report problems here, not to the original author.[/b]
 
-[h1]Description[/h1]
 Pack a whole stockpile into one building, then have colonists pull out exactly what you need.
 
-Each container holds one resource, such as 1,200 steel, until a bill takes some out. Extraction bills work in batches of 1, 25 or 100, and deconstructing a container returns whatever is left inside. Refrigerated containers keep food from rotting while powered.
+Each container holds one resource, such as 1,200 steel, until a bill takes some out. Full and half containers cover metallic, woody, stony, fabric and leathery resources. Separate containers and tanks hold survival meals, medicine, drugs, beer, neutroamine, wort and chemfuel.
 
-Medieval colonies get their own storage. After Freight Carpentry research, you can build 2x2 cellars for bulk materials, beer, wort, pemmican and herbal medicine.
+[b]Mod version:[/b] 1.0.0
+[b]Game versions:[/b] RimWorld 1.6 and 1.7
+[b]Languages:[/b] English, 简体中文 (Simplified Chinese), 繁體中文 (Traditional Chinese). The Chinese text covers only the original containers.
 
-[h1]Features[/h1]
+[h2]Changes from the original[/h2]
+
+The original stored resources in containers that cut their wealth by 75%. This fork adds:
+
 [list]
-[*][b]Material containers.[/b] Full and half containers for metallic, woody, stony, fabric and leathery resources.
-[*][b]Fixed-payload storage.[/b] Containers and tanks for survival meals, medicine, drugs, beer, neutroamine, wort and chemfuel.
-[*][b]Extraction bills.[/b] Batches of 1, 25 or 100. When fewer items remain than the batch size, the last bill returns the exact remainder.
-[*][b]Deconstruction refunds.[/b] You get back the remaining payload and the frame materials, with no duplicate refunds or lost contents.
-[*][b]Refrigeration.[/b] Powered refrigerated containers pause rot. Without power, the payload takes twice as long to rot as the same loose item.
-[*][b]Payload wealth.[/b] Stored contents add 10% of their loose market value to colony wealth, and this falls as you extract them.
-[*][b]Low overhead.[/b] Tanks don't tick, and container checks and recipe filtering skip repeated work.
+[*]RimWorld 1.7 support.
+[*]Extraction bills that take out exact amounts.
+[*]Refrigerated containers for perishable resources.
+[*]Wealth at 10% of the stored value, falling as you extract.
+[*]Medieval cellars, and a Glacite cellar with Lumen Stones.
 [/list]
+
+[h2]Extraction bills[/h2]
+Select a finished container, open the Bills tab and add an extraction bill for 1, 25 or 100 items. When fewer items remain than the batch size, the last bill returns the exact remainder. Deconstructing a container returns the frame materials and whatever is left inside.
+
+[h2]Refrigerated containers[/h2]
+A refrigerated container uses a perishable resource as its material and payload. While powered, its contents don't rot. Without power they rot at half the normal speed, taking twice as long as the same item loose.
+
+[h2]Wealth[/h2]
+Stored contents add 10% of their loose market value to colony wealth, and this falls as you extract them.
 
 [h2]Medieval cellars[/h2]
-Freight Carpentry needs Complex Furniture and costs 500 research. Cellars are in the Misc architect tab and take a 2x2 footprint.
+After Freight Carpentry (500 research, needs Complex Furniture), you can build 2x2 cellars from the Misc architect tab.
 [list]
-[*][b]Bulk cellar.[/b] Holds 1,200 of a chosen wood, stone, metal, fabric or leather, plus 15 steel for the doors.
-[*][b]Beer cellar.[/b] Holds 1,200 beer.
-[*][b]Wort cellar.[/b] Holds 800 wort.
-[*][b]Pemmican cellar.[/b] Holds 750 pemmican.
-[*][b]Herbal medicine cellar.[/b] Holds 250 herbal medicine.
+[*]Bulk cellar: 1,200 of a chosen wood, stone, metal, fabric or leather, plus 15 steel for the doors.
+[*]Beer cellar: 1,200 beer.
+[*]Wort cellar: 800 wort.
+[*]Pemmican cellar: 750 pemmican.
+[*]Herbal medicine cellar: 250 herbal medicine.
 [/list]
-The beer, wort, pemmican and herbal medicine cellars cost 50 wood plus their contents. Stored wort, pemmican and herbal medicine do not rot. A cellar destroyed in a raid loses everything inside.
+The beer, wort, pemmican and herbal medicine cellars cost 50 wood plus their contents. Stored wort, pemmican and herbal medicine do not rot.
 
-[h2]Glacite cellar[/h2]
 With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835357228]Lumen Stones[/url] active, Freight Carpentry also unlocks a Glacite cellar. It holds 1,200 of a perishable resource, such as raw rice or meat, and keeps it cold without power or fuel. It costs 40 Glacite and 15 steel.
 
-[h1]How to Use[/h1]
+[h2]Requirements and compatibility[/h2]
 [list]
-[*]Build a material container or bulk cellar from the resource you want to store. Haulers bring that resource as the building's material.
-[*]For fixed-payload storage, pick the container, tank or cellar for that item. Its cost includes the full payload.
-[*]Select the finished building, open the Bills tab and add an extraction bill for 1, 25 or 100 items.
-[*]Deconstruct the building when you want everything back at once.
-[/list]
-Refrigerated containers use a perishable resource as their material and payload. Connect them to power to pause rot.
-
-[h1]Requirements and Dependencies[/h1]
-[list]
-[*]RimWorld 1.6 or 1.7.
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url], required.
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835357228]Lumen Stones[/url], optional. It adds the Glacite cellar.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] is required and must load above this mod.
+[*]Lumen Stones is optional and adds the Glacite cellar.
+[*]This fork replaces AOBA's Cargo Container and is marked incompatible with it. Don't enable both.
+[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] active, the industrial containers leave the architect menu so only cellars can be built. Containers already on the map keep working.
+[*]I don't ship a Rimedieval patch. Rimedieval's own technology filter decides what you can build.
+[*]Def names and save keys are unchanged from the RimWorld 1.6 fork, so containers, payloads, rot progress and bills carry over.
 [/list]
 
-[h1]Compatibility, Load Order, and Save Safety[/h1]
-[list]
-[*][b]Load order.[/b] Keep Harmony above Cargo Containers Expanded.
-[*][b]Original mod.[/b] This fork replaces AOBA's Cargo Container and is marked incompatible with it. Do not enable both.
-[*][b]Medieval Overhaul.[/b] With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] active, the industrial containers leave the architect menu so only cellars can be built. Containers already on the map keep working.
-[*][b]Rimedieval.[/b] I don't ship a Rimedieval patch. Rimedieval's own technology filter decides what you can build.
-[*][b]Existing saves.[/b] Def names and save keys are unchanged from the RimWorld 1.6 fork, so containers, payloads, rot progress and bills carry over.
-[*][b]Localization.[/b] English is complete. The original containers keep their Simplified and Traditional Chinese translations. Newer extraction, refrigeration and cellar text appears in English.
-[*][b]Balance.[/b] The 10% payload wealth value and the doubled unpowered rot time are intentional.
-[/list]
+[h2]Credits[/h2]
+The inherited container definitions and artwork are AOBA's.
 
-[h1]Fork History[/h1]
-AOBA's Cargo Container added compact resource containers. I forked it to keep that idea available on RimWorld 1.6 and 1.7. This version adds extraction bills with exact final batches, safe deconstruction refunds, refrigerated containers, payload-aware wealth, medieval cellars and modern packaging.
-
-[h1]Credits[/h1]
-AOBA made the original mod. The inherited container definitions and artwork remain credited to AOBA.
-
-[h1]License[/h1]
+[h2]License[/h2]
 The scoped MIT notice in the source repository covers code and contributions written for this fork. Inherited definitions, text and artwork keep their original terms, which are currently unknown, and the MIT notice does not relicense them.
 
-[h1]Links[/h1]
-Support me on Ko-fi. This does not imply endorsement by the original authors.
+[h2]Links[/h2]
 
+[url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Join_the_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
 [url=https://github.com/KyleMHB/CargoContainersExpanded][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
 
 Report bugs on the [url=https://github.com/KyleMHB/CargoContainersExpanded/issues]issue tracker[/url]. Include your Player.log file and your mod list in load order.
 [list]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2725808118]Original Cargo Container Workshop item[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345]Better Pawn Control Forked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3710884766]Everything Has Quality Reforked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724312502]Gear Up and Go Reforked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3724311713]Outfit Stands Plus Forked[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3712317437]Stats Forked[/url]
 [/list]
