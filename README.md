@@ -65,9 +65,9 @@ AOBA created the original Cargo Container mod. KyleMHB maintains this fork. Inhe
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/CargoContainersExpanded)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kylosu/CargoContainersExpanded)
 
-- [Issue tracker](https://github.com/KyleMHB/CargoContainersExpanded/issues)
+- [Issue tracker](https://github.com/kylosu/CargoContainersExpanded/issues)
 - [Original Cargo Container Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=2725808118)
 
 - [Better Pawn Control Forked](https://steamcommunity.com/sharedfiles/filedetails/?id=3724294345)
